@@ -7,11 +7,11 @@ name = "quadnav"
 version = "0.1.0"
 description = "Quadrotor autonomy stack: A* planning, polynomial trajectories, SE(3) control and visual-inertial estimation"
 readme = "README.md"
-requires-python = ">=3.9"
-dependencies = ["numpy>=1.22", "scipy>=1.8", "matplotlib>=3.5"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.22", "scipy>=1.8", "matplotlib>=3.7"]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "ruff", "pillow"]
 
 [tool.setuptools.packages.find]
 where = ["src", "third_party"]

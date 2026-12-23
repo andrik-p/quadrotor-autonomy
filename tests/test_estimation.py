@@ -41,7 +41,8 @@ def test_stationary_propagation_grows_uncertainty():
     state, P0 = nominal(), np.eye(18) * 1e-3
     a_m = np.array([[0], [0], [9.81]])
     P = eskf.error_covariance_update(state, P0, np.zeros((3, 1)), a_m, 0.01, 0.1, 0.01, 0.01, 0.001)
-    for before, after in zip(state[:2], eskf.nominal_state_update(state, np.zeros((3, 1)), a_m, 0.01)[:2]):
+    propagated = eskf.nominal_state_update(state, np.zeros((3, 1)), a_m, 0.01)
+    for before, after in zip(state[:2], propagated[:2], strict=True):
         np.testing.assert_allclose(before, after, atol=1e-12)
     assert np.trace(P) > np.trace(P0)
 

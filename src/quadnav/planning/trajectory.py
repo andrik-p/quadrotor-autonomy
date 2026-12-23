@@ -103,4 +103,4 @@ class TrajectoryPlanner:
         if not self.config.feedforward:
             d[1:] = 0.0
         names = ("x", "x_dot", "x_ddot", "x_dddot", "x_ddddot")
-        return {**dict(zip(names, d)), "yaw": 0.0, "yaw_dot": 0.0}
+        return {**dict(zip(names, d, strict=True)), "yaw": 0.0, "yaw_dot": 0.0}
