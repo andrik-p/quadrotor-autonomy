@@ -25,19 +25,20 @@ def box_faces(extents):
         yield face
 
 
-def draw(ax, world, flight, title):
+def draw_world(ax, world):
     for block in world.world["blocks"]:
         faces = Poly3DCollection(list(box_faces(block["extents"])), alpha=0.12)
         faces.set(facecolor="#64748b", edgecolor="#475569", linewidth=0.4)
         ax.add_collection3d(faces)
-    ax.plot(*flight.planner.path.T, color="#d97706", lw=1.2, ls="--", label="A* path")
-    ax.plot(*flight.state["x"].T, color="#2563eb", lw=2.0, label="flown")
     ax.scatter(*world.world["start"], color="#16a34a", s=45, label="start")
     ax.scatter(*world.world["goal"], color="#dc2626", s=45, label="goal")
     limits = np.reshape(world.world["bounds"]["extents"], (3, 2))
     ax.set(xlim=limits[0], ylim=limits[1], zlim=limits[2], xlabel="x (m)", ylabel="y (m)", zlabel="z (m)")
     ax.set_box_aspect(limits[:, 1] - limits[:, 0])
-    ax.set_title(title)
+
+
+def draw_path(ax, path):
+    ax.plot(*path.T, color="#d97706", lw=1.2, ls="--", label="A* path")
 
 
 def main():
@@ -55,7 +56,11 @@ def main():
     for i, name in enumerate(names, 1):
         world = SCENARIOS[name]()
         ax = fig.add_subplot(rows, columns, i, projection="3d")
-        draw(ax, world, fly(world), name)
+        flight = fly(world)
+        draw_world(ax, world)
+        draw_path(ax, flight.planner.path)
+        ax.plot(*flight.state["x"].T, color="#2563eb", lw=2.0, label="flown")
+        ax.set_title(name)
     handles, labels = ax.get_legend_handles_labels()
     fig.legend(handles, labels, loc="outside lower center", ncols=4, frameon=False)
     fig.savefig(args.output, dpi=130)

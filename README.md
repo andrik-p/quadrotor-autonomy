@@ -1,9 +1,21 @@
 # quadrotor-autonomy
 
+[![tests](https://github.com/andrik-p/quadrotor-autonomy/actions/workflows/tests.yml/badge.svg)](https://github.com/andrik-p/quadrotor-autonomy/actions/workflows/tests.yml)
+
 An autonomy stack that flies a simulated Crazyflie through cluttered 3D environments
 using only its own state estimate. Given a map, a start and a goal, it plans a path, fits
 a smooth trajectory, and tracks it with a geometric controller fed by a visual-inertial
 Kalman filter.
+
+![Quadrotor climbing a tower through openings in each floor](docs/tower.gif)
+
+*Shown at 2x speed, with the vehicle enlarged.*
+
+Originally developed in spring 2026, later refactored into this package.
+
+## Flights
+
+The dashed line is the planned path and the solid line is the path actually flown.
 
 ![Planned and flown paths in four obstacle courses](docs/flights.png)
 
@@ -35,6 +47,7 @@ The last two are standalone estimators and are not part of the flight loop.
 pip install -e ".[dev]"
 python scripts/benchmark.py          # results table
 python scripts/plot_flight.py tower  # writes flights.png
+python scripts/animate_flight.py     # writes tower.gif
 pytest
 ```
 
